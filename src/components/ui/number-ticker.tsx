@@ -1,8 +1,7 @@
-"use client"
-
-import { useEffect, useRef, type ComponentPropsWithoutRef } from "react"
+import { useEffect, useLayoutEffect, useRef, type ComponentPropsWithoutRef } from "react"
 import { useInView, useMotionValue, useSpring } from "motion/react"
 
+import { prefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { cn } from "@/lib/utils"
 
 interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
@@ -11,6 +10,7 @@ interface NumberTickerProps extends ComponentPropsWithoutRef<"span"> {
   direction?: "up" | "down"
   delay?: number
   decimalPlaces?: number
+  locale?: string
 }
 
 export function NumberTicker({
@@ -20,6 +20,7 @@ export function NumberTicker({
   delay = 0,
   className,
   decimalPlaces = 0,
+  locale = "pt-BR",
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -34,9 +35,10 @@ export function NumberTicker({
     let timer: ReturnType<typeof setTimeout> | null = null
 
     if (isInView) {
+      const reduced = prefersReducedMotion()
       timer = setTimeout(() => {
         motionValue.set(direction === "down" ? startValue : value)
-      }, delay * 1000)
+      }, reduced ? 0 : delay * 1000)
     }
 
     return () => {
@@ -46,29 +48,39 @@ export function NumberTicker({
     }
   }, [motionValue, isInView, delay, value, direction, startValue])
 
+  const format = (n: number) =>
+    Intl.NumberFormat(locale, {
+      minimumFractionDigits: decimalPlaces,
+      maximumFractionDigits: decimalPlaces,
+    }).format(Number(n.toFixed(decimalPlaces)))
+
+  // The prerendered HTML carries the final number (crawlers, no-JS, reduced
+  // motion). Only after hydration, and only if motion is allowed, rewind it to
+  // the start so the count can play when the ticker scrolls into view.
+  useLayoutEffect(() => {
+    if (!ref.current || isInView) return
+    if (prefersReducedMotion()) return
+    ref.current.textContent = format(direction === "down" ? value : startValue)
+  }, [])
+
   useEffect(
     () =>
       springValue.on("change", (latest) => {
-        if (ref.current) {
-          ref.current.textContent = Intl.NumberFormat("en-US", {
-            minimumFractionDigits: decimalPlaces,
-            maximumFractionDigits: decimalPlaces,
-          }).format(Number(latest.toFixed(decimalPlaces)))
-        }
+        if (ref.current) ref.current.textContent = format(latest)
       }),
-    [springValue, decimalPlaces]
+    [springValue, decimalPlaces, locale]
   )
 
   return (
     <span
       ref={ref}
       className={cn(
-        "inline-block tracking-wider text-black tabular-nums dark:text-white",
+        "inline-block tracking-wider text-foreground tabular-nums",
         className
       )}
       {...props}
     >
-      {startValue}
+      {format(direction === "down" ? startValue : value)}
     </span>
   )
 }

@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 interface ShakeValue {
@@ -65,18 +63,31 @@ function easeToCss(ease: any): string {
   }
 }
 
+/** Seeded PRNG: same keyframes on the prerendered HTML and on hydration. */
+function seededRandom(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function buildSliceKeyframes(
   minHeight: number,
   maxHeight: number,
   hueRotate: boolean
 ): string {
+  const random = seededRandom(minHeight * 1000 + maxHeight);
   const steps = 8;
   let frames = "";
   for (let i = 0; i <= steps; i++) {
     const pct = (i / steps) * 100;
-    const offset = (Math.random() * 2 - 1) * 10;
-    const height = minHeight + Math.random() * (maxHeight - minHeight);
-    const hue = hueRotate ? Math.floor(Math.random() * 360) : 0;
+    const offset = (random() * 2 - 1) * 10;
+    const height = minHeight + random() * (maxHeight - minHeight);
+    const hue = hueRotate ? Math.floor(random() * 360) : 0;
     frames += `${pct}% { clip-path: inset(${Math.max(
       0,
       Math.min(100 - height, 50 + offset)
@@ -89,7 +100,7 @@ export default function GlitchEffect({
   mode = "text",
   text = "GLITCH TEXT",
   font = {
-    fontFamily: "Inter",
+    fontFamily: "inherit",
     fontSize: 64,
     fontWeight: 700,
     letterSpacing: 0,
@@ -111,10 +122,7 @@ export default function GlitchEffect({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const animationName = useMemo(
-    () => `glitch-anim-${Math.random().toString(36).slice(2)}`,
-    []
-  );
+  const animationName = `glitch-anim-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   const timing = useMemo(
     () => ({
@@ -132,7 +140,7 @@ export default function GlitchEffect({
   const keyframes = useMemo(() => {
     if (!slice.enabled) return "";
     return buildSliceKeyframes(slice.minHeight, slice.maxHeight, true);
-  }, [slice.enabled, slice.minHeight, slice.maxHeight, animationName]);
+  }, [slice.enabled, slice.minHeight, slice.maxHeight]);
 
   const startGlitch = () => setIsPlaying(true);
   const stopGlitch = () => setIsPlaying(false);
@@ -186,13 +194,15 @@ export default function GlitchEffect({
     alignItems: "center",
   };
 
+  const iterationCount = infinite ? "infinite" : String(Math.max(1, repeat));
+
   const shakeStyle: CSSProperties =
     isPlaying && shake.enabled
       ? {
           animation: `${animationName}-shake ${Math.max(
             50,
             1000 / Math.max(1, shake.intensity)
-          )}ms linear infinite`,
+          )}ms linear ${iterationCount}`,
         }
       : {};
 
@@ -202,7 +212,7 @@ export default function GlitchEffect({
           animation: `${animationName}-slice ${Math.max(
             50,
             1000 / Math.max(1, slice.intensity)
-          )}ms steps(1) infinite`,
+          )}ms steps(1) ${iterationCount}`,
         }
       : {};
 
@@ -233,35 +243,10 @@ export default function GlitchEffect({
       </span>
     );
 
-  if (!haveContent) {
-    return (
-      <div style={{ width: "100%", height: "100%" }}>
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 4,
-            color: "#888",
-            fontFamily: "sans-serif",
-            textAlign: "center",
-            padding: 16,
-          }}
-        >
-          <strong>Glitch Effect</strong>
-          <span style={{ fontSize: 13 }}>
-            Add an image to see the glitch effect.
-          </span>
-        </div>
-      </div>
-    );
-  }
+  if (!haveContent) return null;
 
   return (
-    <div ref={wrapperRef} id="glitch-effect-wrapper" style={mainStyle}>
+    <div ref={wrapperRef} style={mainStyle}>
       <style>{`
         @keyframes ${animationName}-shake {
           0% { transform: translate(0, 0); }
@@ -276,7 +261,6 @@ export default function GlitchEffect({
         }
       `}</style>
       <div
-        id="glitch-effect-content"
         ref={contentRef}
         style={{
           ...mainStyle,

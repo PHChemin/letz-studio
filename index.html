@@ -3,25 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#222222" />
-    <meta
-      name="description"
-      content="Letz Studio — design gráfico por Leticia Silva. Identidade visual, posts, alinhamento visual e templates editáveis."
-    />
-    <meta property="og:title" content="Letz Studio — ajudo sua marca a ser lembrada" />
-    <meta
-      property="og:description"
-      content="Design gráfico com cada detalhe importando. Contato via WhatsApp, Instagram ou e-mail."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.letzdesignstudio.com.br/" />
-    <title>Letz Studio — Design Gráfico</title>
+    <!-- Title, description, canonical, Open Graph e JSON-LD: gerados de src/site.config.ts -->
+    <!--seo-head-->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="canonical" href="https://www.letzdesignstudio.com.br/" />
+    <script>
+      document.documentElement.classList.add("js")
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,7 +20,7 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

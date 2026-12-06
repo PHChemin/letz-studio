@@ -1,24 +1,15 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import CursoPage from '@/pages/CursoPage'
-import HomePage from '@/pages/HomePage'
+import { Navigate, Route, Routes } from "react-router-dom"
 
-/**
- * Vite `base` may be `./` for Pages; normalize for react-router basename.
- */
-function routerBasename(): string | undefined {
-  const base = import.meta.env.BASE_URL
-  if (!base || base === '/' || base === './') return undefined
-  return base.replace(/\/$/, '')
-}
+import CoursePage from "@/pages/course"
+import HomePage from "@/pages/home"
 
+/** Rotas do site. Cada página compõe as próprias seções. */
 export default function App() {
   return (
-    <BrowserRouter basename={routerBasename()}>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/curso" element={<CursoPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/curso" element={<CoursePage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }

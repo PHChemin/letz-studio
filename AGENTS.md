@@ -1,6 +1,6 @@
 # Letz Studio — instruções para agentes
 
-Landing estática do Letz Studio: Vite + React 19 + TypeScript + Tailwind CSS v4 + React Router, publicada no GitHub Pages. Vale para qualquer agente (Claude, Cursor, Codex, Copilot, Gemini…).
+Landing do Letz Studio (design gráfico): Vite + React 19 + TypeScript + Tailwind CSS v4 + React Router, pré-renderizado no build e publicado no GitHub Pages. Vale para qualquer agente (Claude, Cursor, Codex, Copilot, Gemini…).
 
 ## Skills
 
@@ -22,7 +22,7 @@ Ficam em `.agents/skills/<nome>/SKILL.md` (`.claude/skills` é um link para a me
 ### Stack (não trocar sem pedido explícito)
 
 - Vite + React + TypeScript + React Router + Tailwind v4 (`@tailwindcss/vite`), componentes shadcn/Magic UI/Animate UI/Originkit.
-- Site estático: `npm run build` gera `dist/` e copia `index.html` → `404.html` (SPA, rota `/curso`). Sem Next, sem backend.
+- Site estático: `npm run build` gera `dist/` já pré-renderizado por rota (`/` e `/curso`, em `scripts/prerender.mjs`) e um `404.html` sem conteúdo. Sem Next, sem backend.
 - Contato só por links (`wa.me`, `mailto:`, redes).
 - Deploy: push na `main` → `.github/workflows/deploy.yml` → GitHub Pages.
 
@@ -30,29 +30,31 @@ Ficam em `.agents/skills/<nome>/SKILL.md` (`.claude/skills` é um link para a me
 
 | O quê | Onde |
 | --- | --- |
-| Páginas (`/`, `/curso`) | `src/pages/` |
-| Seções da home | `src/components/site/sections/` |
+| Identidade, contatos, SEO | `src/site.config.ts` |
+| Textos da página | `src/content.ts` |
+| Páginas e rotas | `src/pages/`, `src/App.tsx`, `src/entry-server.tsx` (lista de rotas pré-renderizadas) |
+| Seções da home | `src/sections/` |
 | Peças reutilizadas entre seções | `src/components/site/` |
-| Links de contato (WhatsApp, Hotmart, redes) | `src/lib/links.ts` |
 | Efeitos autorais | `src/components/handmade/` |
-| Bank de registries | `src/components/{ui,originkit}/` |
+| Bank de registries | `src/components/{ui,animate-ui,originkit}/` |
+| Hooks | `src/hooks/` |
 | Tokens de cor, fonte e movimento | `src/styles/main.css` |
 | Brief, requisitos, direção de arte | `docs/` |
 
-Ver `src/components/README.md` para a organização dos componentes. Nota: as skills foram escritas para o template e citam `src/site.config.ts`, `src/content.ts`, `src/sections/` e `npm run shots`, que não existem aqui; use os caminhos da tabela acima.
+Telas e seções importam pelo barrel do contexto (`@/components/ui`, `@/components/site`, `@/sections`…). Dentro de `src/components/` o import é pelo arquivo. Detalhes na skill `building-sections`.
 
 ### Ao personalizar um cliente
 
 1. Ler `docs/CLIENT_BRIEF.md` e `docs/PRD.md`. Campo vazio não bloqueia: registrar premissa e seguir.
 2. Seguir a skill `design-landing`; a direção escolhida vai para `docs/ART_DIRECTION.md` **antes** do código visual.
 3. Seguir `docs/UI_GUIDANCE.md`: invariantes não se negociam, heurísticas se quebram com motivo, o resto é território livre.
-4. Textos e links ficam nas seções e em `src/lib/links.ts`.
-5. Verificar no navegador em 390px e 1440px — não entregar visual "de cabeça".
+4. Trocar placeholders em `src/site.config.ts` e `src/content.ts` (o build lista os que sobraram).
+5. Verificar com `npm run shots` (390px e 1440px) — não entregar visual "de cabeça".
 
 ### Identidade visual
 
 - **Tipografia e cores da marca vêm da identidade do cliente.** Fonte fora da identidade só entra se for sugerida e **validada** pelo usuário antes de ir para o código. Cliente sem identidade tipográfica → propor e aguardar validação.
-- O demo em `src/sections/` é vitrine do bank, **não** layout base. Cada cliente começa do conceito dele, não do demo nem do último projeto.
+- A identidade da Letz (charcoal + rosa `#f39bc4`, Bagelow/Outfit/Caveat, tema escuro) está em `docs/UI_GUIDANCE.md` e `src/styles/main.css`. Mudanças visuais partem dela.
 
 ### Documentação
 
@@ -61,12 +63,13 @@ Docs, comentários e textos versionados registram **só o estado atual**, como f
 ### Git
 
 - **Nunca** commitar, dar push, abrir PR ou fazer merge sem pedido explícito. Merge exige pedido explícito **e** confirmação. Ver `git-commit` e `pull-request`.
-- Não versionar `node_modules/`, `dist/`, `.env*`, `.originkit/`.
+- Não versionar `node_modules/`, `dist/`, `.shots/`, `.env*`, `.originkit/`.
 
 ## Comandos
 
 ```bash
 npm run dev      # http://localhost:5173
-npm run build    # dist/ + 404.html
+npm run build    # dist/ pré-renderizado + robots.txt + sitemap.xml
 npm run preview  # serve o build
+npm run shots    # prints 390/1440 em .shots/ + erros do console
 ```

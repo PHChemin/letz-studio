@@ -17,7 +17,7 @@ Visão técnica do Letz Studio (landing + rota do curso).
 
 ```
 código-fonte (repo)
-  → npm run build (Vite + copia index.html → 404.html para SPA)
+  → npm run build (Vite + pré-render de `/` e `/curso` + 404.html sem conteúdo)
   → pasta dist/
   → artifact → GitHub Pages
   → www.letzdesignstudio.com.br
@@ -29,15 +29,21 @@ código-fonte (repo)
 /
 ├── index.html
 ├── src/
-│   ├── main.tsx / App.tsx
-│   ├── pages/                 # HomePage, CursoPage
+│   ├── main.tsx / entry-server.tsx / App.tsx
+│   ├── site.config.ts         # identidade, contatos, SEO, links
+│   ├── content.ts             # textos
+│   ├── pages/                 # home, course
+│   ├── sections/              # seções da home
 │   ├── components/
-│   │   ├── site/              # UI da landing Letz
+│   │   ├── site/              # peças reutilizadas (header, CTAs, cards)
 │   │   ├── ui/                # Magic UI / shadcn
+│   │   ├── animate-ui/
 │   │   ├── originkit/
 │   │   └── handmade/
+│   ├── hooks/
 │   ├── lib/
 │   └── styles/main.css        # tokens Letz + shadcn
+├── scripts/                   # prerender, seo-plugin, shots
 ├── public/                    # CNAME, imagens, favicon
 ├── docs/
 └── .github/workflows/deploy.yml
@@ -62,5 +68,5 @@ Ver `DEPLOY.md`. Em resumo:
 
 ## Extensões
 
-- Conteúdo de `/curso` → `src/pages/CursoPage.tsx`
+- Conteúdo de `/curso` → `src/pages/course.tsx`
 - Formulário → serviço externo (Forms / wa.me), não servidor próprio
