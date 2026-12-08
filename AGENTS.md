@@ -54,11 +54,13 @@ Telas e seções importam pelo barrel do contexto (`@/components/ui`, `@/compone
 ### Identidade visual
 
 - **Tipografia e cores da marca vêm da identidade do cliente.** Fonte fora da identidade só entra se for sugerida e **validada** pelo usuário antes de ir para o código. Cliente sem identidade tipográfica → propor e aguardar validação.
-- A identidade da Letz (charcoal + rosa `#f39bc4`, Bagelow/Outfit/Caveat, tema escuro) está em `docs/UI_GUIDANCE.md` e `src/styles/main.css`. Mudanças visuais partem dela.
+- A identidade da Letz (charcoal + rosa `#f39bc4`, Bagelow/Outfit/Anaktoria, tema escuro) está em `docs/UI_GUIDANCE.md` e `src/styles/main.css`. Mudanças visuais partem dela.
 
 ### Documentação
 
 Docs, comentários e textos versionados registram **só o estado atual**, como fato. Nada de contexto de conversa, alternativas descartadas ou histórico de decisão — isso fica no chat e no git. Ver `writing-docs`.
+
+Textos do site (`src/content.ts`, `src/site.config.ts`, alt e `aria-label`) não usam travessão (—) nas frases.
 
 ### Git
 

@@ -124,7 +124,7 @@ export function SiteHeader({
           >
             <SheetHeader className="border-b border-ink/8 px-5 pt-2 pb-4">
               <SheetTitle className="font-display text-2xl text-ink">{menuLabel}</SheetTitle>
-              <SheetDescription className="font-script text-xl text-accent">
+              <SheetDescription className="font-accent text-xl text-accent">
                 {menuDescription}
               </SheetDescription>
             </SheetHeader>
