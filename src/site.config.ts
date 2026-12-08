@@ -83,7 +83,7 @@ export const site: SiteConfig = {
   locale: "pt_BR",
   themeColor: "#222222",
   ogImage: "/banner.png",
-  ogImageAlt: "Letz Studio — design gráfico: ajudo sua marca a ser lembrada",
+  ogImageAlt: "Letz Studio. Ajudo sua marca a ser lembrada.",
   schemaType: "ProfessionalService",
   contact: {
     whatsapp: "5542988179602",
@@ -110,6 +110,7 @@ const whatsapp = (message: string) =>
 export const links = {
   whatsapp: whatsapp(site.contact.whatsappMessage),
   whatsappCourse: whatsapp("Oi! Quero saber mais sobre o Curso de Design."),
+  whatsappCourseRecorded: whatsapp("Oi! Quero ser avisada quando sair a versão gravada do Curso de Design."),
   whatsappIdentity: whatsapp("Oi! Quero saber mais sobre as suas Identidades Visuais."),
   whatsappPosts: whatsapp("Oi! Quero saber mais sobre Design para Posts."),
   whatsappAlignment: whatsapp("Oi! Quero saber mais sobre Alinhamento Visual."),

@@ -1,7 +1,8 @@
 import type { ComponentProps } from "react"
 
-import { cn } from "@/lib/utils"
 import { links } from "@/site.config"
+
+import { PrimaryCtaContent, primaryCtaClass, type PrimaryCtaSize } from "./primary-cta"
 
 export function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -14,10 +15,10 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 type WhatsAppCtaProps = Omit<ComponentProps<"a">, "href"> & {
   href?: string
   label?: string
-  size?: "md" | "lg"
+  size?: PrimaryCtaSize
 }
 
-/** Link principal de contato: pulsos de anel e leve flutuação (estilos em `.cta-whatsapp`). */
+/** Botão principal de contato pelo WhatsApp (abre em nova aba). */
 export function WhatsAppCta({
   href = links.whatsapp,
   label = "Falar no WhatsApp",
@@ -26,23 +27,8 @@ export function WhatsAppCta({
   ...props
 }: WhatsAppCtaProps) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "cta-whatsapp group relative inline-flex max-w-full items-center justify-center gap-2.5 rounded-full bg-accent font-semibold text-charcoal",
-        size === "lg" ? "min-h-11 px-7 py-3.5 text-base" : "h-11 px-5 text-sm",
-        className,
-      )}
-      {...props}
-    >
-      <span className="cta-whatsapp-ping" aria-hidden />
-      <span className="cta-whatsapp-ping cta-whatsapp-ping-delay" aria-hidden />
-      <span className="relative z-10 inline-flex min-w-0 items-center gap-2.5">
-        <WhatsAppIcon className="cta-whatsapp-icon size-4 shrink-0" />
-        <span className="truncate">{label}</span>
-      </span>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={primaryCtaClass(size, className)} {...props}>
+      <PrimaryCtaContent icon={<WhatsAppIcon />} label={label} />
       <span className="sr-only"> (abre em nova aba)</span>
     </a>
   )

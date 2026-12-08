@@ -12,10 +12,19 @@
  * fundo (charcoal do banner, #222222). As variações de charcoal criam as
  * camadas: faixa (mais funda) < base < surface (cards).
  */
+/* Anaktoria (George Douros, livre para qualquer uso), recortada para latim. */
+@font-face {
+  font-family: "Anaktoria";
+  src: url("/fonts/anaktoria-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-display: "Bagelow Display", "Georgia", serif;
   --font-sans: "Outfit", "Segoe UI", sans-serif;
-  --font-script: "Caveat", cursive;
+  --font-accent: "Anaktoria", "Georgia", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --color-ink: #fffafa;
@@ -356,8 +365,8 @@
   }
 
 
-  /* WhatsApp CTA — pulse rings + soft float (not border spin) */
-  .cta-whatsapp {
+  /* CTA principal (WhatsApp, "Saber mais"): anéis pulsando + leve flutuação */
+  .cta-primary {
     position: relative;
     overflow: visible;
     isolation: isolate;
@@ -365,7 +374,7 @@
     animation: cta-float 2.8s ease-in-out infinite;
   }
 
-  .cta-whatsapp-ping {
+  .cta-primary-ping {
     position: absolute;
     inset: -2px;
     border-radius: 9999px;
@@ -376,27 +385,27 @@
     z-index: -1;
   }
 
-  .cta-whatsapp:hover {
+  .cta-primary:hover {
     background-color: var(--color-accent-hover);
     animation-play-state: paused;
     transform: translateY(-1px);
     box-shadow: 5px 5px 0 0 var(--color-accent-deep);
   }
 
-  .cta-whatsapp:active {
+  .cta-primary:active {
     transform: translateY(1px);
     box-shadow: var(--shadow-pop-sm);
   }
 
-  .cta-whatsapp-ping-delay {
+  .cta-primary-ping-delay {
     animation-delay: 1.4s;
   }
 
-  .cta-whatsapp-icon {
+  .cta-primary-icon {
     animation: cta-icon-nudge 2.8s ease-in-out infinite;
   }
 
-  .cta-whatsapp:hover .cta-whatsapp-icon {
+  .cta-primary:hover .cta-primary-icon {
     animation-play-state: paused;
   }
 
@@ -467,14 +476,174 @@
       transition: none;
     }
 
-    .cta-whatsapp,
-    .cta-whatsapp-ping,
-    .cta-whatsapp-icon {
+    .cta-primary,
+    .cta-primary-ping,
+    .cta-primary-icon {
       animation: none;
     }
 
     .cta-outline:hover {
       transform: none;
+    }
+  }
+}
+
+/*
+ * Peças autorais da página do curso (`src/components/handmade/`).
+ * Em @layer components para utilities do Tailwind poderem sobrescrever.
+ */
+@layer components {
+  /* SelectionBox: moldura de seleção de editor que se desenha ao carregar */
+  .selection-box-frame {
+    border: 2px solid var(--color-accent);
+    animation: selection-draw var(--duration-scene) var(--ease-out-soft) 350ms both;
+  }
+
+  .selection-box-handle {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--color-accent);
+    background: var(--color-paper);
+    animation: selection-handle var(--duration-slow) var(--ease-spring) 1100ms both;
+  }
+
+  .selection-box-tag {
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+    background: var(--color-accent);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  @keyframes selection-draw {
+    from {
+      clip-path: inset(-3rem 100% 100% -1rem);
+    }
+    to {
+      clip-path: inset(-3rem -1rem -1rem -1rem);
+    }
+  }
+
+  @keyframes selection-handle {
+    from {
+      opacity: 0;
+      scale: 0.2;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  /* Sparkle: brilho lento, dessincronizado por --sparkle-delay */
+  .sparkle {
+    animation: sparkle-twinkle 3.6s var(--ease-in-out-soft) infinite;
+    animation-delay: var(--sparkle-delay, 0s);
+  }
+
+  @keyframes sparkle-twinkle {
+    0%,
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+    50% {
+      opacity: 0.5;
+      scale: 0.72;
+    }
+  }
+
+  /*
+   * Ticket: corpo + canhoto em papel neve. Os picotes são máscaras radiais
+   * (uma por metade, sem sobreposição); a sombra rosa vem do drop-shadow no
+   * contêiner, que segue o recorte.
+   */
+  .ticket {
+    --notch: 0.85rem;
+    --ticket-radius: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    filter: drop-shadow(6px 6px 0 var(--color-accent));
+  }
+
+  .ticket-body,
+  .ticket-stub {
+    background: var(--color-ink);
+    color: var(--color-charcoal);
+  }
+
+  .ticket-body {
+    border-radius: var(--ticket-radius);
+  }
+
+  .ticket-body-cut {
+    border-radius: var(--ticket-radius) var(--ticket-radius) 0 0;
+    -webkit-mask:
+      radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  }
+
+  .ticket-stub {
+    border-top: 2px dashed color-mix(in srgb, var(--color-charcoal) 28%, transparent);
+    border-radius: 0 0 var(--ticket-radius) var(--ticket-radius);
+    -webkit-mask:
+      radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  }
+
+  @media (min-width: 48rem) {
+    .ticket {
+      flex-direction: row;
+    }
+
+    .ticket-body-cut {
+      border-radius: var(--ticket-radius) 0 0 var(--ticket-radius);
+      -webkit-mask:
+        radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+      mask:
+        radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+    }
+
+    .ticket-stub {
+      border-top: 0;
+      border-left: 2px dashed color-mix(in srgb, var(--color-charcoal) 28%, transparent);
+      border-radius: 0 var(--ticket-radius) var(--ticket-radius) 0;
+      -webkit-mask:
+        radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+        radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+      mask:
+        radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat,
+        radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+    }
+  }
+
+  /* Costura vertical (linha do programa do curso) */
+  .stitch-y {
+    background-image: repeating-linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-ink) 22%, transparent) 0 8px,
+      transparent 8px 14px
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .selection-box-frame,
+    .selection-box-handle,
+    .sparkle {
+      animation: none;
     }
   }
 }

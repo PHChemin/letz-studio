@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 import { LetzMagicCard, OutlineCta, Reveal, SectionHeading } from "@/components/site"
 import { InteractiveHoverButton } from "@/components/ui"
 import { services } from "@/content"
@@ -5,7 +7,11 @@ import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 import { links } from "@/site.config"
 
-/** Os dois serviços principais, em cards alternados com imagem. */
+/**
+ * Serviços em cards alternados com imagem. O botão principal abre o WhatsApp
+ * do serviço (`link`) ou uma página do site (`path`); o secundário vai para o
+ * Behance ou, quando definido, para `secondaryLink`.
+ */
 export function Services() {
   return (
     <section
@@ -53,7 +59,7 @@ export function Services() {
                     )}
                   >
                     <p className="font-sans text-sm font-semibold tracking-[0.24em] text-accent uppercase">
-                      {String(i + 1).padStart(2, "0")} · {services.cardLabel}
+                      {String(i + 1).padStart(2, "0")} · {"label" in service ? service.label : services.cardLabel}
                     </p>
                     <h3 className="mt-2 font-display text-3xl text-ink md:text-4xl">
                       {service.title}
@@ -65,24 +71,34 @@ export function Services() {
                     </p>
 
                     <div className="mt-7 flex flex-wrap items-center gap-3">
-                      <InteractiveHoverButton
-                        as="a"
-                        href={links[service.link]}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="border-accent/30 bg-paper text-ink"
-                      >
-                        {service.cta}
-                        <span className="sr-only"> (abre em nova aba)</span>
-                      </InteractiveHoverButton>
+                      {"path" in service ? (
+                        <InteractiveHoverButton
+                          as={Link}
+                          to={service.path}
+                          className="border-accent/30 bg-paper text-ink"
+                        >
+                          {service.cta}
+                        </InteractiveHoverButton>
+                      ) : (
+                        <InteractiveHoverButton
+                          as="a"
+                          href={links[service.link]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="border-accent/30 bg-paper text-ink"
+                        >
+                          {service.cta}
+                          <span className="sr-only"> (abre em nova aba)</span>
+                        </InteractiveHoverButton>
+                      )}
                       <OutlineCta
-                        href={links.behance}
+                        href={"secondaryLink" in service ? links[service.secondaryLink] : links.behance}
                         target="_blank"
                         rel="noopener noreferrer"
                         size="md"
                         animated={false}
                       >
-                        {services.behanceCta}
+                        {"secondaryCta" in service ? service.secondaryCta : services.behanceCta}
                         <span className="sr-only"> (abre em nova aba)</span>
                       </OutlineCta>
                     </div>

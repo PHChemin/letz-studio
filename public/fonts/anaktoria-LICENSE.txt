@@ -1,0 +1,7 @@
+Anaktoria
+Copyright (C) 2007-2015 George Douros
+
+Fonts are free for any use; they may be opened, edited,
+modified, regenerated, packaged and redistributed.
+
+anaktoria-latin.woff2: recorte para os caracteres latinos usados no site.
