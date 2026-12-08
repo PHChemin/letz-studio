@@ -94,7 +94,9 @@ Peças que se repetem entre seções. As seções da home (`src/sections/`) usam
 | Component | File | Notes |
 | --- | --- | --- |
 | SiteHeader | `site-header.tsx` | Logo, dock de âncoras, seção ativa, esconde ao rolar, menu no Sheet |
-| WhatsAppCta | `whatsapp-cta.tsx` | Link real para `wa.me` (de `site.config.ts`); pulsos de anel e flutuação (`.cta-whatsapp`) |
+| PrimaryCta | `primary-cta.tsx` | Visual do botão principal (`primaryCtaClass` + `PrimaryCtaContent`): rosa, ícone animado à esquerda, anéis pulsando e flutuação (`.cta-primary`). Serve para `<a>` e `<Link>` |
+| MarqueeTape | `marquee-tape.tsx` | Fita rosa inclinada com frases passando (usa `Marquee`); a fita inteira é um link. Pausa no hover e fora da tela |
+| WhatsAppCta | `whatsapp-cta.tsx` | Botão principal com link real para `wa.me` (de `site.config.ts`) |
 | OutlineCta | `outline-cta.tsx` | CTA secundário com contorno; `animated` liga o preenchimento no hover |
 | LetzMagicCard | `letz-magic-card.tsx` | MagicCard com borda rosa/charcoal e sombra de adesivo |
 | SectionHeading | `section-heading.tsx` | Eyebrow, título (h2) e frase de apoio |
@@ -107,6 +109,9 @@ Peças que se repetem entre seções. As seções da home (`src/sections/`) usam
 | Component | File |
 | --- | --- |
 | ClickEffects | `click-effects.tsx` |
+| SelectionBox | `selection-box.tsx` — moldura de seleção de editor (contorno, alças, rótulo) em volta de um texto |
+| Sparkle | `sparkle.tsx` — estrelinha de quatro pontas com brilho lento |
+| Ticket | `ticket.tsx` — ingresso com picote e canhoto destacável |
 
 `ClickEffects` desenha em um canvas fixo sobre a página e só anima enquanto há partículas. Variantes:
 
@@ -128,6 +133,7 @@ Peças que se repetem entre seções. As seções da home (`src/sections/`) usam
 
 - `usePrefersReducedMotion()` / `prefersReducedMotion()` — única fonte de reduced motion em JS
 - `useActiveSection(ids)` — seção visível para o header
+- `useScrollToTopOnNavigate()` — troca de página começa do topo (ou da âncora); voltar/avançar restaura a posição. Chamado no `App`
 - `useControlledState` — base do Animate UI
 
 ## Util (`src/lib/`)

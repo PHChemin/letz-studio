@@ -56,6 +56,13 @@ Confirmou → tira a marca. Mudou → reescreve.
 
 Direções A/B/C, comparações de paleta, prós e contras, feedback do cliente: na **resposta** ao usuário. Escolhido, o doc recebe só o resultado.
 
+## Textos do site
+
+Vale para tudo que aparece na página ou nas metas: `src/content.ts`, `src/site.config.ts`, textos alternativos de imagem e `aria-label`.
+
+- **Sem travessão (—) nas frases.** Use vírgula, dois-pontos, ponto ou reescreva a frase. O traço meio (–) só aparece em intervalo numérico ("50–60").
+- Conferência: `grep -n "—" src/content.ts src/site.config.ts` não deve encontrar nada fora de comentários.
+
 ## Comentários de código
 
 Explicam o porquê não óbvio do código **como ele é**: restrição técnica, armadilha de navegador, contrato com outro arquivo. Nada de "mudei isso porque…", "antes era…", "pedido do cliente".
